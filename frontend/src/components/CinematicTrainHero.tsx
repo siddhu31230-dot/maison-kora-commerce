@@ -701,9 +701,9 @@ export function CinematicTrainHero() {
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: reduced ? 0 : 0.7, ease: LUXURY_EASE }}
-            className="text-[11px] font-medium tracking-[0.28em] text-[#D5C4A5] uppercase"
+            className="text-xs font-medium tracking-[0.2em] text-[#D5C4A5] sm:text-[13px]"
           >
-            {brandLabel} • Rajasthan Journey Film
+            Nowear: wear the now
           </motion.p>
 
           <h1 className="font-campaign flex flex-wrap gap-x-4 text-5xl leading-[0.94] font-normal tracking-tight text-[#F7F4EE] sm:text-6xl lg:text-[4.65rem]">
