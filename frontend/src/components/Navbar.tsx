@@ -275,14 +275,26 @@ export function Navbar() {
               <Menu className="h-5 w-5" />
             </button>
 
-            <Link href="/" className="flex min-w-0 shrink-0 items-center">
-              <span
-                className={`font-editorial truncate text-base font-semibold tracking-[0.16em] whitespace-nowrap uppercase transition-colors sm:text-2xl sm:tracking-[0.2em] ${
-                  transparentMode ? "text-[#F5F1E9]" : "text-[#171717]"
-                }`}
-              >
-                {BRAND_CONFIG.name}
-              </span>
+            <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
+              <img
+                src={
+                  transparentMode
+                    ? "/images/nowear-crest-light.webp"
+                    : "/images/nowear-crest-dark.webp"
+                }
+                alt=""
+                aria-hidden="true"
+                className="h-6 w-auto shrink-0 object-contain sm:h-7"
+              />
+              <img
+                src={
+                  transparentMode
+                    ? "/images/nowear-wordmark-light.webp"
+                    : "/images/nowear-wordmark.webp"
+                }
+                alt={BRAND_CONFIG.name}
+                className="h-3.5 w-auto shrink-0 object-contain sm:h-[17px]"
+              />
             </Link>
           </div>
 
@@ -639,9 +651,19 @@ export function Navbar() {
             className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#F5F1E9] px-6 py-6 lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-[#DFD6C7] pb-4">
-              <span className="font-editorial text-xl font-semibold tracking-[0.18em] uppercase">
-                {BRAND_CONFIG.name}
-              </span>
+              <div className="flex items-center gap-2">
+                <img
+                  src="/images/nowear-crest-dark.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-6 w-auto object-contain"
+                />
+                <img
+                  src="/images/nowear-wordmark.webp"
+                  alt={BRAND_CONFIG.name}
+                  className="h-4 w-auto object-contain"
+                />
+              </div>
               <button
                 type="button"
                 aria-label="Close navigation menu"

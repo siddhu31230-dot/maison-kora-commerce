@@ -37,9 +37,11 @@ export function Footer() {
           {/* Brand Wordmark & Social */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-block">
-              <span className="font-editorial text-2xl font-semibold tracking-[0.2em] uppercase">
-                {BRAND_CONFIG.name}
-              </span>
+              <img
+                src="/images/nowear-logo-light.webp"
+                alt={BRAND_CONFIG.name}
+                className="h-14 w-auto object-contain sm:h-16"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A69A88]">
               {BRAND_CONFIG.description}

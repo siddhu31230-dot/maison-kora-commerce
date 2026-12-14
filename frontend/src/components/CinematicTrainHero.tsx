@@ -372,6 +372,9 @@ export function CinematicTrainHero() {
     let isVisible = true;
     const startTime = performance.now();
 
+    const crestImg = new window.Image();
+    crestImg.src = "/images/nowear-crest-light.webp";
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry?.isIntersecting ?? true;
@@ -573,14 +576,26 @@ export function CinematicTrainHero() {
           ctx.strokeStyle = "#D5C4A5";
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(w * 0.5, h * 0.48, 34, 0, Math.PI * 2);
+          ctx.arc(w * 0.5, h * 0.48, 42, 0, Math.PI * 2);
           ctx.stroke();
 
-          ctx.fillStyle = "#F7F4EE";
-          ctx.font = `500 18px ${serifStack}`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(BRAND_CONFIG.shortMark, w * 0.5, h * 0.48);
+          if (crestImg.complete && crestImg.naturalWidth > 0) {
+            const crestW = 48;
+            const crestH = (crestW * crestImg.naturalHeight) / crestImg.naturalWidth;
+            ctx.drawImage(
+              crestImg,
+              w * 0.5 - crestW * 0.5,
+              h * 0.48 - crestH * 0.5,
+              crestW,
+              crestH,
+            );
+          } else {
+            ctx.fillStyle = "#F7F4EE";
+            ctx.font = `500 18px ${serifStack}`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(BRAND_CONFIG.shortMark, w * 0.5, h * 0.48);
+          }
           ctx.restore();
         }
       }

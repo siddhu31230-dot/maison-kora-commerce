@@ -43,14 +43,17 @@ export function CinematicIntro() {
           transition={{ duration: 0.55, ease: LUXURY_EASE }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F5F1E9] px-6"
         >
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: LUXURY_EASE }}
-            className="font-editorial text-3xl font-normal tracking-[0.26em] text-[#171717] uppercase sm:text-5xl"
           >
-            {BRAND_CONFIG.name}
-          </motion.p>
+            <img
+              src="/images/nowear-logo.webp"
+              alt={BRAND_CONFIG.name}
+              className="h-24 w-auto object-contain sm:h-32"
+            />
+          </motion.div>
 
           <div className="mt-6 h-[1px] w-44 overflow-hidden bg-[#D5C4A5]/50">
             <motion.div

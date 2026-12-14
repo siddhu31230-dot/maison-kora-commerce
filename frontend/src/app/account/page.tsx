@@ -233,6 +233,13 @@ export default function AccountPage() {
     return (
       <div className="mx-auto max-w-md px-4 py-16">
         <div className="border border-[#DFD6C7] bg-white p-8">
+          <div className="mb-6 flex justify-center">
+            <img
+              src="/images/nowear-logo.webp"
+              alt="Nowear"
+              className="h-14 w-auto object-contain"
+            />
+          </div>
           <div className="flex border-b border-[#E5E2DC] pb-4 text-xs font-semibold tracking-widest uppercase">
             <button
               type="button"
