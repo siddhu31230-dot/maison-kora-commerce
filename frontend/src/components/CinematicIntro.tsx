@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BRAND_CONFIG } from "@/config/brand";
 import { LUXURY_EASE } from "./MotionPrimitives";
 
-const INTRO_SESSION_KEY = "maison_kora_intro_seen";
+const INTRO_SESSION_KEY = "nowear_intro_seen";
 
 export function CinematicIntro() {
   const reduced = useReducedMotion();

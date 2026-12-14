@@ -588,7 +588,7 @@ export function Navbar() {
                       </div>
                     </>
                   ) : searchLoading ? (
-                    <p className="py-2 text-xs text-[#A69A89]">Searching Maison catalogue...</p>
+                    <p className="py-2 text-xs text-[#A69A89]">Searching Nowear catalogue...</p>
                   ) : searchResults.length === 0 ? (
                     <p className="py-2 text-xs text-[#A69A89]">
                       No direct matches found for &ldquo;{searchQuery.trim()}&rdquo;. Press Enter to view

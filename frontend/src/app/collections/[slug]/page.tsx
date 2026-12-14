@@ -75,7 +75,7 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   men: {
     slug: "men",
-    eyebrow: "Maison Curation 01",
+    eyebrow: "Nowear Curation 01",
     title: "Menswear",
     subtitle: "Relaxed drop-shoulder jerseys and structured neutral outerwear.",
     narrative:
@@ -101,7 +101,7 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   women: {
     slug: "women",
-    eyebrow: "Maison Curation 02",
+    eyebrow: "Nowear Curation 02",
     title: "Womenswear",
     subtitle: "Refined studio tees, modern western sets, bags & sculptural footwear.",
     narrative:
@@ -127,7 +127,7 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   "t-shirts": {
     slug: "t-shirts",
-    eyebrow: "Maison Curation",
+    eyebrow: "Nowear Curation",
     title: "Classic T-Shirts",
     subtitle: "Combed 220–240 GSM crewneck silhouettes cut for clean everyday form.",
     narrative:
@@ -141,7 +141,7 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   "oversized-t-shirts": {
     slug: "oversized-t-shirts",
-    eyebrow: "Maison Curation 03",
+    eyebrow: "Nowear Curation 03",
     title: "Oversized T-Shirts",
     subtitle: "Boxy 240 GSM jersey silhouettes with dropped shoulders.",
     narrative:
@@ -155,7 +155,7 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   hoodies: {
     slug: "hoodies",
-    eyebrow: "Maison Curation 04",
+    eyebrow: "Nowear Curation 04",
     title: "Hoodies",
     subtitle: "380 GSM heavyweight fleece for structured layering.",
     narrative:
@@ -169,7 +169,7 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   sweatshirts: {
     slug: "sweatshirts",
-    eyebrow: "Maison Curation 05",
+    eyebrow: "Nowear Curation 05",
     title: "Sweatshirts",
     subtitle: "Heavyweight brushed layers from the Monolith capsule.",
     narrative:
@@ -183,7 +183,7 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   accessories: {
     slug: "accessories",
-    eyebrow: "Maison Curation 06",
+    eyebrow: "Nowear Curation 06",
     title: "Accessories",
     subtitle: "Heavy canvas totes and low-profile cotton caps.",
     narrative:
@@ -197,11 +197,11 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
   },
   lifestyle: {
     slug: "lifestyle",
-    eyebrow: "Maison Curation 07",
+    eyebrow: "Nowear Curation 07",
     title: "Lifestyle",
     subtitle: "Archival prints, stoneware mugs, and matte phone cases.",
     narrative:
-      "Extending the Maison visual vocabulary into ceramics, stationery prints, and everyday desk objects.",
+      "Extending the Nowear visual vocabulary into ceramics, stationery prints, and everyday desk objects.",
     editorialQuote: "Objects conceived for quiet spaces.",
     heroImage: "/images/cat-ed-lifestyle.webp",
     diptychLeft: "/images/cat-poster-case.png",

@@ -757,7 +757,7 @@ export function CinematicTrainHero() {
           className="hidden items-center gap-3 text-[10px] tracking-[0.24em] text-[#D5C4A5]/90 uppercase sm:flex"
         >
           <span className="h-[1px] w-10 bg-[#D5C4A5]/60" />
-          <span>Scroll to Enter the Maison</span>
+          <span>Scroll to Enter Nowear</span>
         </motion.div>
       </motion.div>
     </section>

@@ -111,7 +111,7 @@ export function LuxuryCategorySection() {
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DFD6C7] pb-6">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.26em] text-[#A69A89] uppercase">
-            Maison Curations
+            Nowear Curations
           </p>
           <h2
             id="editorial-categories-heading"

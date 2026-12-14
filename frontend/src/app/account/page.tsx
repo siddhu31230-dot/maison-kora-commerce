@@ -449,7 +449,7 @@ export default function AccountPage() {
               <p className="text-[11px] font-semibold tracking-[0.2em] text-[#A69A89] uppercase">
                 Guest Destinations
               </p>
-              <h2 className="font-editorial mt-2 text-2xl font-normal">Explore the Maison</h2>
+              <h2 className="font-editorial mt-2 text-2xl font-normal">Explore Nowear</h2>
               <div className="mt-5 grid grid-cols-2 gap-3 text-xs font-semibold tracking-[0.14em] uppercase">
                 <Link
                   href="/shop"

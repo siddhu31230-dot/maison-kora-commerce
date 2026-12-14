@@ -294,14 +294,14 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
       .post("/api/admin/coupons")
       .set("Authorization", `Bearer ${adminToken}`)
       .send({
-        code: "MAISON15",
+        code: "NOWEAR15",
         description: "15% seasonal preview",
         discountType: "PERCENTAGE",
         discountValue: 15,
         minOrderPaise: 100000,
       });
     expect(newCoupon.status).toBe(201);
-    expect(newCoupon.body.coupon.code).toBe("MAISON15");
+    expect(newCoupon.body.coupon.code).toBe("NOWEAR15");
 
     const contentUpdate = await request(app)
       .patch("/api/admin/content")
@@ -336,7 +336,7 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
     // Newsletter subscription & Admin listing + customer RBAC check
     const subRes = await request(app)
       .post("/api/catalog/newsletter")
-      .send({ email: "collector@maisonkora.in" });
+      .send({ email: "collector@nowear.in" });
     expect(subRes.status).toBe(201);
 
     const custNewsletterDenied = await request(app)
@@ -350,7 +350,7 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
     expect(adminNewsletter.status).toBe(200);
     expect(
       adminNewsletter.body.subscribers.some(
-        (s: { email: string }) => s.email === "collector@maisonkora.in"
+        (s: { email: string }) => s.email === "collector@nowear.in"
       )
     ).toBe(true);
   });
