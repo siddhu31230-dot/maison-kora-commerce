@@ -22,7 +22,7 @@ export function Footer() {
         body: JSON.stringify({ email }),
       });
       setEmail("");
-      pushToast("success", "Subscribed to Maison Kora dispatches.");
+      pushToast("success", "Subscribed to Nowear dispatches.");
     } catch (err) {
       pushToast("error", err instanceof Error ? err.message : "Could not subscribe");
     } finally {

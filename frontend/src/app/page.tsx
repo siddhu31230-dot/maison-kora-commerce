@@ -166,7 +166,7 @@ export default async function HomePage() {
               >
                 <Image
                   src="/images/hero-luxury-campaign.png"
-                  alt="Maison Kora Season 01 Digital Lookbook"
+                  alt="Nowear Season 01 Digital Lookbook"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"

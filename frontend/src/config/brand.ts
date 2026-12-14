@@ -1,6 +1,6 @@
 export const BRAND_CONFIG = {
-  name: "MAISON KORA",
-  shortMark: "MK",
+  name: "Nowear",
+  shortMark: "NW",
   tagline: "Considered Design & Contemporary Streetwear — Made to Order in India.",
   description:
     "An independent Indian fashion house crafting made-to-order heavyweight silhouettes, canvas carryalls, and architectural objects.",

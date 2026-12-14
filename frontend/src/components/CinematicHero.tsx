@@ -9,12 +9,12 @@ import { LUXURY_EASE } from "./MotionPrimitives";
 const CAMPAIGN_SLIDES = [
   {
     image: "/images/hero-luxury-campaign.png",
-    alt: "MAISON KORA full-screen luxury streetwear campaign",
+    alt: "Nowear full-screen luxury streetwear campaign",
     caption: "Collection 01 • India",
   },
   {
     image: "/images/hero-editorial.png",
-    alt: "MAISON KORA architectural essentials editorial",
+    alt: "Nowear architectural essentials editorial",
     caption: "Modern Essentials • Studio Edit",
   },
 ];

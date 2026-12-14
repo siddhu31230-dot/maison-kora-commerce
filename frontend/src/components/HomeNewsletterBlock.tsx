@@ -22,7 +22,7 @@ export function HomeNewsletterBlock() {
       });
       setEmail("");
       setSubscribed(true);
-      pushToast("success", "Subscribed to Maison Kora releases.");
+      pushToast("success", "Subscribed to Nowear releases.");
     } catch (err) {
       pushToast("error", err instanceof Error ? err.message : "Subscription failed");
     } finally {
@@ -72,7 +72,7 @@ export function HomeNewsletterBlock() {
         {subscribed && (
           <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#171717]">
             <CheckCircle2 className="h-3.5 w-3.5 text-[#A69A88]" />
-            You are subscribed to Maison Kora dispatches.
+            You are subscribed to Nowear dispatches.
           </p>
         )}
       </div>

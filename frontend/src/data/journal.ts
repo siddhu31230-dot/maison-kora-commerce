@@ -44,7 +44,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     collectionLabel: "View Deccan Archive",
     isEditorialSample: true,
     paragraphs: [
-      "Traditional clothing calendars routinely overproduce runs based on guesswork. Instead, every MAISON KORA piece enters local Indian print-on-demand production only after an order is confirmed and payment is verified.",
+      "Traditional clothing calendars routinely overproduce runs based on guesswork. Instead, every Nowear piece enters local Indian print-on-demand production only after an order is confirmed and payment is verified.",
       "From crisp typographic emblems on classic cotton tees to matte stoneware ceramics and heavy canvas carryalls, automated SKU routing matches each confirmed customer variant directly to fulfilment.",
       "Customers can follow verified backend milestones—Order Confirmed, Payment Confirmed, Sent to Production, Shipped, and Delivered—directly inside our tracking timeline.",
     ],

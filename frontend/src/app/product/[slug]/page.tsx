@@ -41,7 +41,7 @@ export default async function ProductDetailPage({
   }
 
   const { product } = data;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://maisonkora.in";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nowear.in";
   const inStock = product.variants.some((v) => v.isActive && v.stockStatus !== "out_of_stock");
 
   const jsonLd = {

@@ -63,7 +63,7 @@ export default function WorldOfTheBrandPage() {
               <div className="aspect-[3/4] overflow-hidden bg-[#F5F1E9]">
                 <img
                   src="/images/brand-story-editorial.png"
-                  alt="Maison Kora fabric and studio palette"
+                  alt="Nowear fabric and studio palette"
                   className="h-full w-full object-cover"
                 />
               </div>
