@@ -10,8 +10,8 @@ export interface ToastMessage {
   text: string;
 }
 
-const WISHLIST_STORAGE_KEY = "kora_wishlist_slugs";
-const RECENT_STORAGE_KEY = "kora_recently_viewed_slugs";
+const WISHLIST_STORAGE_KEY = "nowear_wishlist_slugs";
+const RECENT_STORAGE_KEY = "nowear_recently_viewed_slugs";
 
 interface StoreContextValue {
   user: User | null;
@@ -114,8 +114,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const refreshUser = useCallback(async () => {
     setAuthLoading(true);
     try {
-      const data = await apiFetch<{ user: User }>("/auth/me");
-      setUser(data.user);
+      const data = await apiFetch<{ user: User | null }>("/auth/session");
+      setUser(data.user ?? null);
     } catch {
       setUser(null);
     } finally {
@@ -128,16 +128,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     Promise.resolve().then(() => {
       if (!active) return;
       try {
-        const savedWish = JSON.parse(localStorage.getItem(WISHLIST_STORAGE_KEY) || "[]");
+        const savedWish = JSON.parse(
+          localStorage.getItem(WISHLIST_STORAGE_KEY) ||
+            localStorage.getItem("kora_wishlist_slugs") ||
+            "[]"
+        );
         if (Array.isArray(savedWish)) setWishlistSlugs(savedWish);
-        const savedRecent = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || "[]");
+        const savedRecent = JSON.parse(
+          localStorage.getItem(RECENT_STORAGE_KEY) ||
+            localStorage.getItem("kora_recently_viewed_slugs") ||
+            "[]"
+        );
         if (Array.isArray(savedRecent)) setRecentlyViewedSlugs(savedRecent);
       } catch {}
     });
 
-    apiFetch<{ user: User }>("/auth/me")
+    apiFetch<{ user: User | null }>("/auth/session")
       .then((data) => {
-        if (active) setUser(data.user);
+        if (active) setUser(data.user ?? null);
       })
       .catch(() => {
         if (active) setUser(null);

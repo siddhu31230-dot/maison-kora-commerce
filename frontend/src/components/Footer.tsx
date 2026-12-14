@@ -200,7 +200,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#2A2826] pt-8 text-xs text-[#A69A88] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.</p>
-          <p>{BRAND_CONFIG.city} • Sample catalog &amp; sample reviews are labeled as demo content.</p>
+          <p>{BRAND_CONFIG.city} • Made to order in India • Direct-to-Client Fashion House</p>
         </div>
       </div>
     </footer>

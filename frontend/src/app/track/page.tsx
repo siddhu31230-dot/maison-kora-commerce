@@ -90,7 +90,7 @@ function TrackContent() {
             required
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
-            placeholder="KR-20261214-XXXXXX"
+            placeholder="NW-20261214-XXXXXX"
             className="font-mono-tech mt-1 w-full border border-[#E5E2DC] px-3 py-2.5 text-xs focus:border-[#111111] focus:outline-none"
           />
         </div>

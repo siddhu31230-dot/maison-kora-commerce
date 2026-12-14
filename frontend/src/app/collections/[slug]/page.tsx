@@ -192,8 +192,13 @@ const CAMPAIGNS: Record<string, CampaignSpec> = {
     heroImage: "/images/cat-ed-accessories.webp",
     diptychLeft: "/images/cat-tote.png",
     diptychRight: "/images/cat-cap.png",
-    filter: { category: "tote-bags" },
+    filter: { category: "tote-bags,caps" },
     shopHref: "/shop?category=tote-bags",
+    quickTabs: [
+      { label: "All Accessories", category: "tote-bags,caps" },
+      { label: "Tote Bags", category: "tote-bags" },
+      { label: "Caps", category: "caps" },
+    ],
   },
   lifestyle: {
     slug: "lifestyle",

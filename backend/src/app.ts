@@ -58,7 +58,23 @@ export function createApp() {
     const pod = getActivePODProvider();
     res.json({
       status: "ok",
-      service: "kora-pod-backend",
+      service: "nowear-pod-backend",
+      storageMode: env.STORAGE_MODE,
+      queueMode: env.QUEUE_MODE,
+      podProvider: {
+        name: pod.name,
+        isSimulated: pod.isSimulated,
+        integrationStatus: pod.integrationStatus,
+      },
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  app.get("/api/health", (_req, res) => {
+    const pod = getActivePODProvider();
+    res.json({
+      status: "ok",
+      service: "nowear-pod-backend",
       storageMode: env.STORAGE_MODE,
       queueMode: env.QUEUE_MODE,
       podProvider: {

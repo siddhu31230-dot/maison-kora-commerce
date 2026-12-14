@@ -25,7 +25,13 @@ export async function queryProducts(query: ProductFilterQuery) {
   const all = await db.listProducts(false);
 
   const filtered = all.filter((p) => {
-    if (query.category && p.category.slug !== query.category) return false;
+    if (query.category) {
+      const categorySlugs = query.category
+        .split(",")
+        .map((slug) => slug.trim())
+        .filter(Boolean);
+      if (categorySlugs.length > 0 && !categorySlugs.includes(p.category.slug)) return false;
+    }
     if (query.collection && p.collection !== query.collection) return false;
     if (query.featured && !p.isFeatured) return false;
     if (query.newArrival && !p.isNewArrival) return false;

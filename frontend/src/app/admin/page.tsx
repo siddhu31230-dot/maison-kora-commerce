@@ -1024,7 +1024,7 @@ export default function AdminDashboardPage() {
                 <h2 className="font-display text-lg font-semibold">Create Promotional Coupon</h2>
                 <input
                   required
-                  placeholder="Code (e.g. KORA10)"
+                  placeholder="Code (e.g. NOWEAR10)"
                   value={newCouponForm.code}
                   onChange={(e) => setNewCouponForm({ ...newCouponForm, code: e.target.value })}
                   className="w-full border border-[#E5E2DC] px-3 py-2 text-sm uppercase"

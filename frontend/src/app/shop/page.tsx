@@ -25,6 +25,8 @@ function ShopContent() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [data, setData] = useState<CatalogResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [retryTick, setRetryTick] = useState(0);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [desktopCols, setDesktopCols] = useState<3 | 4>(3);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -80,11 +82,22 @@ function ShopContent() {
     qs.set("page", String(activePage));
     qs.set("limit", "12");
 
+    Promise.resolve().then(() => {
+      if (active) {
+        setLoading(true);
+        setLoadError("");
+      }
+    });
+
     apiFetch<CatalogResponse>(`/catalog/products?${qs.toString()}`)
       .then((res) => {
         if (active) setData(res);
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (active) {
+          setLoadError(err instanceof Error ? err.message : "Unable to load catalogue.");
+        }
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -101,6 +114,7 @@ function ShopContent() {
     activePrice,
     activeSort,
     activePage,
+    retryTick,
   ]);
 
   function handleSearchSubmit(e: React.FormEvent) {
@@ -378,6 +392,20 @@ function ShopContent() {
         <div className="lg:col-span-9">
           {loading ? (
             <ProductGridSkeleton count={6} />
+          ) : loadError ? (
+            <div className="border border-red-200 bg-red-50/70 p-14 text-center">
+              <p className="font-editorial text-2xl font-normal text-red-900">
+                Unable to load catalogue
+              </p>
+              <p className="mt-1 text-xs text-red-800">{loadError}</p>
+              <button
+                type="button"
+                onClick={() => setRetryTick((t) => t + 1)}
+                className="mt-6 bg-[#171717] px-6 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-[#F5F2EC] uppercase hover:bg-[#2A2A2A]"
+              >
+                Retry
+              </button>
+            </div>
           ) : !data || data.items.length === 0 ? (
             <div className="border border-[#D9D2C7] bg-white p-14 text-center">
               <Filter className="mx-auto h-8 w-8 text-[#9B8B72]" />

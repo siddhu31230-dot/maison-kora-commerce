@@ -161,7 +161,11 @@ export function Navbar() {
     Promise.resolve().then(() => {
       if (!active) return;
       try {
-        const stored = JSON.parse(localStorage.getItem("kora_recent_searches") || "[]");
+        const stored = JSON.parse(
+          localStorage.getItem("nowear_recent_searches") ||
+            localStorage.getItem("kora_recent_searches") ||
+            "[]"
+        );
         if (Array.isArray(stored)) setRecentSearches(stored.slice(0, 5));
       } catch {}
     });
@@ -214,7 +218,7 @@ export function Navbar() {
     setRecentSearches((prev) => {
       const next = [q, ...prev.filter((s) => s.toLowerCase() !== q.toLowerCase())].slice(0, 5);
       try {
-        localStorage.setItem("kora_recent_searches", JSON.stringify(next));
+        localStorage.setItem("nowear_recent_searches", JSON.stringify(next));
       } catch {}
       return next;
     });
@@ -223,6 +227,7 @@ export function Navbar() {
   function clearRecentSearches() {
     setRecentSearches([]);
     try {
+      localStorage.removeItem("nowear_recent_searches");
       localStorage.removeItem("kora_recent_searches");
     } catch {}
   }

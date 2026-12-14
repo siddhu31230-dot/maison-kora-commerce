@@ -37,7 +37,29 @@ function mapPODStatusToShipmentStatus(status: PODNormalizedStatus): ShipmentStat
   }
 }
 
-export async function processOrderFulfilmentJob(orderId: string): Promise<{
+const inFlightFulfilments = new Map<
+  string,
+  Promise<{ success: boolean; status: string; error?: string }>
+>();
+
+export function processOrderFulfilmentJob(orderId: string): Promise<{
+  success: boolean;
+  status: string;
+  error?: string;
+}> {
+  const activeRun = inFlightFulfilments.get(orderId);
+  if (activeRun) {
+    return activeRun;
+  }
+
+  const run = executeOrderFulfilmentJob(orderId).finally(() => {
+    inFlightFulfilments.delete(orderId);
+  });
+  inFlightFulfilments.set(orderId, run);
+  return run;
+}
+
+async function executeOrderFulfilmentJob(orderId: string): Promise<{
   success: boolean;
   status: string;
   error?: string;
@@ -64,12 +86,13 @@ export async function processOrderFulfilmentJob(orderId: string): Promise<{
     provider.isSimulated
   );
 
-  // Idempotency guard: never re-submit an order already accepted/submitted
+  // Idempotency guard: never re-submit an order already accepted/submitted/validating
   if (
-    fulfilment.externalOrderId &&
-    ["SUBMITTED", "PRODUCTION_ACCEPTED", "SHIPPED", "IN_TRANSIT", "DELIVERED"].includes(
-      fulfilment.status
-    )
+    fulfilment.status === "VALIDATING" ||
+    (fulfilment.externalOrderId &&
+      ["SUBMITTED", "PRODUCTION_ACCEPTED", "SHIPPED", "IN_TRANSIT", "DELIVERED"].includes(
+        fulfilment.status
+      ))
   ) {
     return { success: true, status: fulfilment.status };
   }

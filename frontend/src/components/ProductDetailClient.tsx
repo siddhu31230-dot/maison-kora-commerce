@@ -99,9 +99,23 @@ export function ProductDetailClient({
     return (
       product.variants.find(
         (v) => v.colorName === selectedColor && v.size === selectedSize && v.isActive
-      ) || product.variants[0]
+      ) ||
+      product.variants.find((v) => v.colorName === selectedColor && v.isActive) ||
+      product.variants.find((v) => v.isActive) ||
+      product.variants[0]
     );
   }, [product.variants, selectedColor, selectedSize]);
+
+  function handleColorSelect(colorName: string) {
+    setSelectedColor(colorName);
+    const hasExactSize = product.variants.some(
+      (v) => v.colorName === colorName && v.size === selectedSize && v.isActive
+    );
+    if (!hasExactSize) {
+      const firstValid = product.variants.find((v) => v.colorName === colorName && v.isActive);
+      if (firstValid) setSelectedSize(firstValid.size);
+    }
+  }
 
   const images =
     product.images.length > 0 ? product.images : ["/images/cat-oversized-tee.png"];
@@ -365,7 +379,7 @@ export function ProductDetailClient({
                   <button
                     key={c.name}
                     type="button"
-                    onClick={() => setSelectedColor(c.name)}
+                    onClick={() => handleColorSelect(c.name)}
                     className={`inline-flex min-h-[42px] items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
                       selectedColor === c.name
                         ? "border-[#171717] bg-[#171717] text-[#F5F2EC]"
@@ -398,20 +412,28 @@ export function ProductDetailClient({
                 </button>
               </div>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                {sizes.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => setSelectedSize(sz)}
-                    className={`min-h-[42px] min-w-[3.25rem] border px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
-                      selectedSize === sz
-                        ? "border-[#171717] bg-[#171717] text-[#F5F2EC] shadow-sm"
-                        : "border-[#DBD3C6] bg-white text-[#171717] hover:border-[#171717]"
-                    }`}
-                  >
-                    {sz}
-                  </button>
-                ))}
+                {sizes.map((sz) => {
+                  const available = product.variants.some(
+                    (v) => v.colorName === selectedColor && v.size === sz && v.isActive
+                  );
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      disabled={!available}
+                      onClick={() => setSelectedSize(sz)}
+                      className={`min-h-[42px] min-w-[3.25rem] border px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
+                        selectedSize === sz
+                          ? "border-[#171717] bg-[#171717] text-[#F5F2EC] shadow-sm"
+                          : available
+                            ? "border-[#DBD3C6] bg-white text-[#171717] hover:border-[#171717]"
+                            : "cursor-not-allowed border-[#DBD3C6]/60 bg-[#EFECE6] text-[#A69A89] line-through opacity-55"
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

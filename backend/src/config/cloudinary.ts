@@ -5,7 +5,7 @@ export function isCloudinaryConfigured(): boolean {
   return Boolean(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET);
 }
 
-export function createCloudinaryUploadSignature(folder = "kora-studio/products") {
+export function createCloudinaryUploadSignature(folder = "nowear/products") {
   if (!isCloudinaryConfigured()) {
     return null;
   }

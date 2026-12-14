@@ -57,6 +57,9 @@ function extractBearerOrCookieToken(req: Request): string | null {
   if (authHeader && authHeader.startsWith("Bearer ")) {
     return authHeader.slice(7).trim();
   }
+  if (req.cookies?.nowear_access_token) {
+    return String(req.cookies.nowear_access_token);
+  }
   if (req.cookies?.kora_access_token) {
     return String(req.cookies.kora_access_token);
   }
@@ -67,6 +70,8 @@ export async function optionalAuth(req: Request, _res: Response, next: NextFunct
   const sessionHeader = req.headers["x-cart-session"];
   if (typeof sessionHeader === "string" && sessionHeader.trim().length > 0) {
     req.cartSessionId = sessionHeader.trim().slice(0, 64);
+  } else if (req.cookies?.nowear_cart_session) {
+    req.cartSessionId = String(req.cookies.nowear_cart_session).slice(0, 64);
   } else if (req.cookies?.kora_cart_session) {
     req.cartSessionId = String(req.cookies.kora_cart_session).slice(0, 64);
   }

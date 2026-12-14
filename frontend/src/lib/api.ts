@@ -3,12 +3,16 @@ const API_BASE =
     ? process.env.NEXT_PUBLIC_API_URL || "/api"
     : `${process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:4000"}/api`;
 
-const TOKEN_STORAGE_KEY = "kora_access_token";
-const SESSION_STORAGE_KEY = "kora_cart_session";
+const TOKEN_STORAGE_KEY = "nowear_access_token";
+const LEGACY_TOKEN_STORAGE_KEY = "kora_access_token";
+const SESSION_STORAGE_KEY = "nowear_cart_session";
+const LEGACY_SESSION_STORAGE_KEY = "kora_cart_session";
 
 export function getStoredAccessToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(TOKEN_STORAGE_KEY);
+  return (
+    localStorage.getItem(TOKEN_STORAGE_KEY) || localStorage.getItem(LEGACY_TOKEN_STORAGE_KEY)
+  );
 }
 
 export function setStoredAccessToken(token: string | null) {
@@ -17,12 +21,14 @@ export function setStoredAccessToken(token: string | null) {
     localStorage.setItem(TOKEN_STORAGE_KEY, token);
   } else {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_STORAGE_KEY);
   }
 }
 
 export function getCartSessionId(): string {
   if (typeof window === "undefined") return "ssr-session";
-  let existing = localStorage.getItem(SESSION_STORAGE_KEY);
+  let existing =
+    localStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(LEGACY_SESSION_STORAGE_KEY);
   if (!existing) {
     existing = `sess_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
     localStorage.setItem(SESSION_STORAGE_KEY, existing);

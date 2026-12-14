@@ -143,7 +143,7 @@ export default function CartPage() {
                     type="text"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
-                    placeholder="Promo code (e.g. KORA10)"
+                    placeholder="Promo code (e.g. NOWEAR10)"
                     className="w-full border border-[#D9D2C7] py-2 pr-3 pl-8 text-xs uppercase focus:border-[#171717] focus:outline-none"
                   />
                 </div>

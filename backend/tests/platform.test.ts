@@ -4,11 +4,12 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.js";
 import { memoryStore } from "../src/db/store.js";
 import { QikinkProvider } from "../src/providers/pod/QikinkProvider.js";
+import { processOrderFulfilmentJob } from "../src/services/fulfilmentService.js";
 import { computeDevGatewaySignature } from "../src/services/paymentService.js";
 
 const app = createApp();
 
-describe("KORA STUDIO POD E-Commerce Backend", () => {
+describe("NOWEAR POD E-Commerce Backend", () => {
   beforeEach(() => {
     memoryStore.resetWithSeed();
   });
@@ -38,8 +39,8 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
     expect(adminAttempt.status).toBe(403);
 
     const adminLogin = await request(app).post("/api/auth/login").send({
-      email: "admin@korastudio.in",
-      password: "Admin@Kora2026!",
+      email: "admin@nowear.in",
+      password: "Admin@Nowear2026!",
     });
     expect(adminLogin.status).toBe(200);
     expect(adminLogin.body.user.role).toBe("ADMIN");
@@ -91,8 +92,8 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
 
   it("runs cart, coupon, idempotent checkout, HMAC payment verification, POD fulfilment, tracking, returns, and refunds", async () => {
     const login = await request(app).post("/api/auth/login").send({
-      email: "riya@example.in",
-      password: "Customer@Kora2026!",
+      email: "client@nowear.in",
+      password: "Client@Nowear2026!",
     });
     const token = login.body.accessToken as string;
 
@@ -109,7 +110,7 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
     const couponRes = await request(app)
       .post("/api/cart/coupon")
       .set("Authorization", `Bearer ${token}`)
-      .send({ code: "KORA10" });
+      .send({ code: "NOWEAR10" });
     expect(couponRes.status).toBe(200);
     expect(couponRes.body.cart.summary.discountPaise).toBeGreaterThan(0);
 
@@ -120,7 +121,7 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
       shippingAddress: {
         fullName: "Riya Kapoor",
         phone: "9845012345",
-        email: "riya@example.in",
+        email: "client@nowear.in",
         line1: "42 Indiranagar 100 Feet Road",
         city: "Bengaluru",
         state: "Karnataka",
@@ -169,8 +170,17 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
     expect(verifyRes.body.order.fulfilment.provider).toBe("mock_qikink");
     expect(verifyRes.body.order.fulfilment.isSimulated).toBe(true);
 
+    // Re-running fulfilment concurrently or sequentially must not create duplicate submissions
+    const [dupRun1, dupRun2] = await Promise.all([
+      processOrderFulfilmentJob(verifyRes.body.order.id),
+      processOrderFulfilmentJob(verifyRes.body.order.id),
+    ]);
+    expect(dupRun1.success).toBe(true);
+    expect(dupRun2.success).toBe(true);
+
     // Public order tracking verifies email/phone and returns backend-confirmed milestones only
     const orderNumber = verifyRes.body.order.orderNumber as string;
+    expect(orderNumber.startsWith("NW-")).toBe(true);
     const trackWrongEmail = await request(app)
       .get("/api/orders/track")
       .query({ orderNumber, contact: "wrong@example.in" });
@@ -178,7 +188,7 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
 
     const trackOk = await request(app)
       .get("/api/orders/track")
-      .query({ orderNumber, contact: "riya@example.in" });
+      .query({ orderNumber, contact: "client@nowear.in" });
     expect(trackOk.status).toBe(200);
     expect(trackOk.body.tracking.isSimulatedFulfilment).toBe(true);
     expect(
@@ -191,8 +201,8 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
 
     // Admin syncs tracking from MockQikinkProvider -> PRODUCTION_ACCEPTED -> SHIPPED
     const adminLogin = await request(app).post("/api/auth/login").send({
-      email: "admin@korastudio.in",
-      password: "Admin@Kora2026!",
+      email: "admin@nowear.in",
+      password: "Admin@Nowear2026!",
     });
     const adminToken = adminLogin.body.accessToken as string;
     const orderId = verifyRes.body.order.id as string;
@@ -278,8 +288,8 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
 
   it("supports admin coupons, categories, website content updates, and customer product reviews", async () => {
     const adminLogin = await request(app).post("/api/auth/login").send({
-      email: "admin@korastudio.in",
-      password: "Admin@Kora2026!",
+      email: "admin@nowear.in",
+      password: "Admin@Nowear2026!",
     });
     const adminToken = adminLogin.body.accessToken as string;
 
@@ -316,8 +326,8 @@ describe("KORA STUDIO POD E-Commerce Backend", () => {
     );
 
     const custLogin = await request(app).post("/api/auth/login").send({
-      email: "riya@example.in",
-      password: "Customer@Kora2026!",
+      email: "client@nowear.in",
+      password: "Client@Nowear2026!",
     });
     const custToken = custLogin.body.accessToken as string;
 

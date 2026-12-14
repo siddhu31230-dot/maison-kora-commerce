@@ -3,8 +3,8 @@ export const BRAND_CONFIG = {
   shortMark: "NW",
   tagline: "Considered Design & Contemporary Streetwear — Made to Order in India.",
   description:
-    "An independent Indian fashion house crafting made-to-order heavyweight silhouettes, canvas carryalls, and architectural objects.",
-  supportEmail: "care@korastudio.in",
+    "An independent Indian fashion house crafting considered contemporary streetwear, modern western tailoring, and made-to-order essentials.",
+  supportEmail: "care@nowear.in",
   supportPhone: "+91 80 4120 9840",
   city: "Bengaluru, India",
   currency: "INR",
@@ -13,8 +13,8 @@ export const BRAND_CONFIG = {
   standardShippingPaise: 9900, // ₹99
   gstRatePercent: 5,
   social: {
-    instagram: "https://instagram.com",
-    x: "https://x.com",
+    instagram: "https://instagram.com/nowear.in",
+    x: "https://x.com/nowear_in",
   },
   collections: [
     {

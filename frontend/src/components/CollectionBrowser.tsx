@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { Product } from "@/types";
 import { ProductCard } from "./ProductCard";
@@ -23,7 +23,24 @@ interface CollectionBrowserProps {
   emptyHref?: string;
 }
 
-const SIZE_OPTIONS = ["S", "M", "L", "XL", "XXL", "One Size", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"];
+const DEFAULT_SIZE_OPTIONS = [
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "One Size",
+  "330ml",
+  "A3",
+  "iPhone 15",
+  "iPhone 15 Pro",
+  "iPhone 16 Pro",
+  "UK 7",
+  "UK 8",
+  "UK 9",
+  "UK 10",
+  "UK 11",
+];
 
 export function CollectionBrowser({
   initialProducts,
@@ -33,12 +50,15 @@ export function CollectionBrowser({
   emptyHref = "/shop",
 }: CollectionBrowserProps) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(initialProducts.length === 0);
+  const [loadError, setLoadError] = useState("");
+  const [retryTick, setRetryTick] = useState(0);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState(defaultCategory);
   const [activeCollection, setActiveCollection] = useState(defaultCollection);
   const [activeTabLabel, setActiveTabLabel] = useState(quickTabs?.[0]?.label ?? "");
   const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sort, setSort] = useState<"newest" | "bestseller" | "price_asc" | "price_desc">("newest");
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -48,18 +68,39 @@ export function CollectionBrowser({
     activeCategory === defaultCategory &&
     activeCollection === defaultCollection &&
     !selectedSize &&
+    !selectedColor &&
     !maxPrice &&
     sort === "newest";
 
+  const sizeOptions = useMemo(() => {
+    const source = initialProducts.length > 0 ? initialProducts : products;
+    const derived = Array.from(
+      new Set(source.flatMap((p) => p.variants.filter((v) => v.isActive).map((v) => v.size)))
+    );
+    return derived.length > 0 ? derived : DEFAULT_SIZE_OPTIONS;
+  }, [initialProducts, products]);
+
+  const colorOptions = useMemo(() => {
+    const source = initialProducts.length > 0 ? initialProducts : products;
+    return Array.from(
+      new Set(source.flatMap((p) => p.variants.filter((v) => v.isActive).map((v) => v.colorName)))
+    );
+  }, [initialProducts, products]);
+
   useEffect(() => {
-    if (isPristine) {
-      Promise.resolve().then(() => setProducts(initialProducts));
+    if (isPristine && initialProducts.length > 0 && retryTick === 0) {
+      Promise.resolve().then(() => {
+        setProducts(initialProducts);
+        setLoading(false);
+        setLoadError("");
+      });
       return;
     }
 
     let cancelled = false;
     const timer = setTimeout(() => {
       setLoading(true);
+      setLoadError("");
       const qs = new URLSearchParams();
       qs.set("limit", "24");
       qs.set("sort", sort);
@@ -67,17 +108,24 @@ export function CollectionBrowser({
       if (activeCategory) qs.set("category", activeCategory);
       if (activeCollection) qs.set("collection", activeCollection);
       if (selectedSize) qs.set("size", selectedSize);
+      if (selectedColor) qs.set("color", selectedColor);
       if (maxPrice) qs.set("maxPrice", maxPrice);
 
       apiFetch<{ items: Product[] }>(`/catalog/products?${qs.toString()}`)
         .then((res) => {
-          if (!cancelled) setProducts(res.items);
+          if (!cancelled) setProducts(Array.isArray(res.items) ? res.items : []);
         })
-        .catch(() => {})
+        .catch((err) => {
+          if (!cancelled) {
+            setLoadError(
+              err instanceof Error ? err.message : "Unable to load collection catalogue."
+            );
+          }
+        })
         .finally(() => {
           if (!cancelled) setLoading(false);
         });
-    }, 140);
+    }, 120);
 
     return () => {
       cancelled = true;
@@ -86,10 +134,12 @@ export function CollectionBrowser({
   }, [
     isPristine,
     initialProducts,
+    retryTick,
     search,
     activeCategory,
     activeCollection,
     selectedSize,
+    selectedColor,
     maxPrice,
     sort,
   ]);
@@ -107,8 +157,10 @@ export function CollectionBrowser({
     setActiveCollection(defaultCollection);
     setActiveTabLabel(quickTabs?.[0]?.label ?? "");
     setSelectedSize("");
+    setSelectedColor("");
     setMaxPrice("");
     setSort("newest");
+    setLoadError("");
   }
 
   return (
@@ -157,12 +209,28 @@ export function CollectionBrowser({
             className="border border-[#DFD6C7] bg-white px-3 py-2 text-xs text-[#111111] focus:border-[#111111] focus:outline-none"
           >
             <option value="">All Sizes</option>
-            {SIZE_OPTIONS.map((sz) => (
+            {sizeOptions.map((sz) => (
               <option key={sz} value={sz}>
                 Size: {sz}
               </option>
             ))}
           </select>
+
+          {colorOptions.length > 0 && (
+            <select
+              aria-label="Filter by colour"
+              value={selectedColor}
+              onChange={(e) => setSelectedColor(e.target.value)}
+              className="border border-[#DFD6C7] bg-white px-3 py-2 text-xs text-[#111111] focus:border-[#111111] focus:outline-none"
+            >
+              <option value="">All Colours</option>
+              {colorOptions.map((c) => (
+                <option key={c} value={c}>
+                  Colour: {c}
+                </option>
+              ))}
+            </select>
+          )}
 
           <select
             aria-label="Filter by max price"
@@ -209,6 +277,20 @@ export function CollectionBrowser({
 
       {loading ? (
         <p className="py-12 text-center text-sm text-[#A69A89]">Updating curation...</p>
+      ) : loadError ? (
+        <div className="border border-red-200 bg-red-50/70 p-10 text-center">
+          <p className="text-sm font-medium text-red-900">
+            Unable to load pieces right now ({loadError}).
+          </p>
+          <button
+            type="button"
+            onClick={() => setRetryTick((t) => t + 1)}
+            className="mt-4 inline-flex items-center gap-2 border border-[#111111] bg-white px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-[#111111] hover:text-[#F7F4EE]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Retry
+          </button>
+        </div>
       ) : products.length === 0 ? (
         <div className="border border-[#DFD6C7] bg-[#F7F4EE] p-10 text-center">
           <p className="text-sm text-[#242424]">No pieces match these filter criteria.</p>

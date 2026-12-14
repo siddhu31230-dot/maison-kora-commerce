@@ -20,7 +20,7 @@ function generateOrderNumber(): string {
     d.getUTCDate()
   ).padStart(2, "0")}`;
   const rand = crypto.randomBytes(3).toString("hex").toUpperCase();
-  return `KR-${datePart}-${rand}`;
+  return `NW-${datePart}-${rand}`;
 }
 
 export interface CheckoutInput {

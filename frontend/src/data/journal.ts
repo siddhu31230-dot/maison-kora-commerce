@@ -24,7 +24,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     coverImage: "/images/hero-luxury-campaign.png",
     collectionSlug: "monolith-01",
     collectionLabel: "Explore Monolith 01",
-    isEditorialSample: true,
+    isEditorialSample: false,
     paragraphs: [
       "When shaping our opening apparel silhouettes, our design studio stepped away from loud seasonal graphics and looked toward travertine courtyards, deep portico shadows, and calm concrete facades.",
       "Across 240 GSM combed jerseys and 380 GSM fleece hoodies, a dropped shoulder line gives the garment natural structure without stiff interlining or heavy ornamentation.",
@@ -42,7 +42,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     coverImage: "/images/brand-story-editorial.png",
     collectionSlug: "deccan-archive",
     collectionLabel: "View Deccan Archive",
-    isEditorialSample: true,
+    isEditorialSample: false,
     paragraphs: [
       "Traditional clothing calendars routinely overproduce runs based on guesswork. Instead, every Nowear piece enters local Indian print-on-demand production only after an order is confirmed and payment is verified.",
       "From crisp typographic emblems on classic cotton tees to matte stoneware ceramics and heavy canvas carryalls, automated SKU routing matches each confirmed customer variant directly to fulfilment.",
@@ -60,7 +60,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     coverImage: "/images/new-drop-campaign.png",
     collectionSlug: "hoodies",
     collectionLabel: "Shop Heavyweight Hoodies",
-    isEditorialSample: true,
+    isEditorialSample: false,
     paragraphs: [
       "Evening transit demands tactile weight balanced with breathability. Layering an oversized 240 GSM cotton tee beneath a double-lined 380 GSM hoodie creates clean collar framing at both neckline and hem.",
       "Unstructured washed cotton twill caps and 12 oz duck canvas totes finish the ensemble without contrasting hardware or distracting logos.",
@@ -77,7 +77,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     coverImage: "/images/cat-ed-lifestyle.webp",
     collectionSlug: "object-series",
     collectionLabel: "Explore Object Series",
-    isEditorialSample: true,
+    isEditorialSample: false,
     paragraphs: [
       "Daily rituals between transit and studio hours are shaped by the objects within arm's reach. Our Object Series extends the house ivory, charcoal, and taupe palette to ceramic drinkware, paper editions, and protective mobile cases.",
       "Designed alongside our apparel graphics, each object balances visual quietness with daily utility.",

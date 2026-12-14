@@ -223,7 +223,7 @@ router.get("/customers", async (_req, res, next) => {
 });
 
 router.post("/uploads/sign", (_req, res) => {
-  const signed = createCloudinaryUploadSignature("kora-studio/products");
+  const signed = createCloudinaryUploadSignature("nowear/products");
   if (!signed) {
     res.json({
       configured: false,

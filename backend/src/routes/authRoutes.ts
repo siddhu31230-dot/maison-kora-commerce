@@ -45,13 +45,13 @@ const addressSchema = z.object({
 
 function setAuthCookies(res: import("express").Response, accessToken: string, refreshToken: string) {
   const isProd = env.NODE_ENV === "production";
-  res.cookie("kora_access_token", accessToken, {
+  res.cookie("nowear_access_token", accessToken, {
     httpOnly: true,
     sameSite: "lax",
     secure: isProd,
     maxAge: 15 * 60 * 1000,
   });
-  res.cookie("kora_refresh_token", refreshToken, {
+  res.cookie("nowear_refresh_token", refreshToken, {
     httpOnly: true,
     sameSite: "lax",
     secure: isProd,
@@ -87,7 +87,8 @@ router.post("/login", authRateLimiter, validateBody(loginSchema), async (req, re
 
 router.post("/refresh", async (req, res, next) => {
   try {
-    const token = req.body?.refreshToken || req.cookies?.kora_refresh_token;
+    const token =
+      req.body?.refreshToken || req.cookies?.nowear_refresh_token || req.cookies?.kora_refresh_token;
     if (!token) {
       res.status(401).json({ error: { code: "NO_REFRESH_TOKEN", message: "Refresh token required" } });
       return;
@@ -101,9 +102,24 @@ router.post("/refresh", async (req, res, next) => {
 });
 
 router.post("/logout", (_req, res) => {
+  res.clearCookie("nowear_access_token");
+  res.clearCookie("nowear_refresh_token");
   res.clearCookie("kora_access_token");
   res.clearCookie("kora_refresh_token");
   res.json({ ok: true });
+});
+
+router.get("/session", async (req, res, next) => {
+  try {
+    if (!req.user) {
+      res.json({ user: null, addresses: [] });
+      return;
+    }
+    const profile = await getUserProfile(req.user.id);
+    res.json(profile);
+  } catch (err) {
+    next(err);
+  }
 });
 
 router.get("/me", requireAuth, async (req, res, next) => {

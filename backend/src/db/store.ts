@@ -358,7 +358,11 @@ export class MemoryStore implements DataStore {
   }
 
   async findProductBySlug(slug: string, includeInactive = false) {
-    const p = this.products.find((x) => x.slug === slug && (includeInactive || x.isActive));
+    const normalizedSlug =
+      slug === "kora-sculpted-court-sneaker" ? "nowear-sculpted-court-sneaker" : slug;
+    const p = this.products.find(
+      (x) => (x.slug === slug || x.slug === normalizedSlug) && (includeInactive || x.isActive)
+    );
     return p ? this.hydrateProduct(p) : null;
   }
 
@@ -920,8 +924,13 @@ export class PrismaStore implements DataStore {
     return rows as unknown as ProductWithDetails[];
   }
   async findProductBySlug(slug: string, includeInactive = false) {
+    const normalizedSlug =
+      slug === "kora-sculpted-court-sneaker" ? "nowear-sculpted-court-sneaker" : slug;
     const row = await this.prisma.product.findFirst({
-      where: { slug, ...(includeInactive ? {} : { isActive: true }) },
+      where: {
+        slug: { in: Array.from(new Set([slug, normalizedSlug])) },
+        ...(includeInactive ? {} : { isActive: true }),
+      },
       include: {
         category: true,
         variants: { include: { podMappings: true } },

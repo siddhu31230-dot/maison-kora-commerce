@@ -24,7 +24,8 @@ import { Address, Order, Product } from "@/types";
 import { ProductCard } from "@/components/ProductCard";
 import { TrackTimeline } from "@/components/TrackTimeline";
 
-const GUEST_MODE_KEY = "kora_guest_mode";
+const GUEST_MODE_KEY = "nowear_guest_mode";
+const SHOW_DEV_ACCOUNTS = process.env.NEXT_PUBLIC_SHOW_DEV_ACCOUNTS === "true";
 
 export default function AccountPage() {
   const router = useRouter();
@@ -92,7 +93,10 @@ export default function AccountPage() {
     Promise.resolve().then(() => {
       if (!active) return;
       try {
-        if (localStorage.getItem(GUEST_MODE_KEY) === "1") {
+        if (
+          localStorage.getItem(GUEST_MODE_KEY) === "1" ||
+          localStorage.getItem("kora_guest_mode") === "1"
+        ) {
           setGuestMode(true);
         }
       } catch {}
@@ -165,6 +169,7 @@ export default function AccountPage() {
       setGuestMode(false);
       try {
         localStorage.removeItem(GUEST_MODE_KEY);
+        localStorage.removeItem("kora_guest_mode");
       } catch {}
     } catch (err) {
       pushToast("error", err instanceof Error ? err.message : "Authentication failed");
@@ -321,29 +326,29 @@ export default function AccountPage() {
             </button>
           </form>
 
-          {mode === "login" && (
+          {mode === "login" && SHOW_DEV_ACCOUNTS && (
             <div className="mt-6 border-t border-[#E5E2DC] pt-4 text-xs text-[#5C5954]">
-              <p className="font-semibold text-[#111111]">Demo Accounts (Development Only):</p>
+              <p className="font-semibold text-[#111111]">Development Quick-Fill:</p>
               <div className="mt-2 flex flex-col gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
-                    setEmail("riya@example.in");
-                    setPassword("Customer@Kora2026!");
+                    setEmail("client@nowear.in");
+                    setPassword("Client@Nowear2026!");
                   }}
                   className="border border-[#E5E2DC] bg-[#FAF9F6] px-3 py-2 text-left hover:border-[#111111]"
                 >
-                  Customer: <span className="font-mono-tech">riya@example.in</span>
+                  Customer: <span className="font-mono-tech">client@nowear.in</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    setEmail("admin@korastudio.in");
-                    setPassword("Admin@Kora2026!");
+                    setEmail("admin@nowear.in");
+                    setPassword("Admin@Nowear2026!");
                   }}
                   className="border border-[#E5E2DC] bg-[#FAF9F6] px-3 py-2 text-left hover:border-[#111111]"
                 >
-                  Admin: <span className="font-mono-tech">admin@korastudio.in</span>
+                  Admin: <span className="font-mono-tech">admin@nowear.in</span>
                 </button>
               </div>
             </div>

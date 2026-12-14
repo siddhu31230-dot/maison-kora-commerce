@@ -8,7 +8,7 @@ initFulfilmentQueue();
 const app = createApp();
 
 const server = app.listen(env.PORT, () => {
-  logger.info("KORA POD backend listening", {
+  logger.info("Nowear POD backend listening", {
     port: env.PORT,
     storageMode: env.STORAGE_MODE,
     queueMode: env.QUEUE_MODE,

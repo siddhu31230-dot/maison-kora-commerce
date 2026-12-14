@@ -15,7 +15,7 @@ const router = Router();
 
 const productQuerySchema = z.object({
   search: z.string().max(100).optional(),
-  category: z.string().max(80).optional(),
+  category: z.string().max(160).optional(),
   collection: z.string().max(80).optional(),
   minPrice: z.coerce.number().int().nonnegative().optional(),
   maxPrice: z.coerce.number().int().nonnegative().optional(),
@@ -116,7 +116,7 @@ router.post(
   async (req, res, next) => {
     try {
       const sub = await db.subscribeNewsletter(req.body.email);
-      res.status(201).json({ subscriber: sub, message: "Subscribed to KORA STUDIO dispatches." });
+      res.status(201).json({ subscriber: sub, message: "Subscribed to Nowear dispatches." });
     } catch (err) {
       next(err);
     }

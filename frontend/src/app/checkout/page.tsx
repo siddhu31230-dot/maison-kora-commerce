@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Lock, ShieldCheck, Truck } from "lucide-react";
+import { BRAND_CONFIG } from "@/config/brand";
 import { apiFetch } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import { useStore } from "@/lib/store-context";
@@ -177,7 +178,7 @@ function CheckoutContent() {
           key: res.paymentSession.keyId,
           amount: res.paymentSession.amountPaise,
           currency: "INR",
-          name: "KORA STUDIO",
+          name: BRAND_CONFIG.name,
           description: `Order ${res.order.orderNumber}`,
           order_id: res.paymentSession.gatewayOrderId,
           prefill: { name: fullName, email, contact: phone },
@@ -531,7 +532,7 @@ function CheckoutContent() {
                 <input
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value)}
-                  placeholder="KORA10"
+                  placeholder="NOWEAR10"
                   className="mt-1 w-full border border-[#E5E2DC] px-3 py-2 text-xs uppercase focus:border-[#111111] focus:outline-none"
                 />
               </div>

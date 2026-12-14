@@ -23,13 +23,13 @@ export interface SeedSnapshot {
 
 export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
   const now = new Date();
-  const adminPasswordHash = bcrypt.hashSync("Admin@Kora2026!", bcryptRounds);
-  const customerPasswordHash = bcrypt.hashSync("Customer@Kora2026!", bcryptRounds);
+  const adminPasswordHash = bcrypt.hashSync("Admin@Nowear2026!", bcryptRounds);
+  const customerPasswordHash = bcrypt.hashSync("Client@Nowear2026!", bcryptRounds);
 
   const users: UserRecord[] = [
     {
       id: "user_admin_1",
-      email: "admin@korastudio.in",
+      email: "admin@nowear.in",
       phone: "9880011223",
       name: "Aarav Mehta (Admin)",
       passwordHash: adminPasswordHash,
@@ -40,7 +40,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
     },
     {
       id: "user_cust_1",
-      email: "riya@example.in",
+      email: "client@nowear.in",
       phone: "9845012345",
       name: "Riya Kapoor",
       passwordHash: customerPasswordHash,
@@ -192,7 +192,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_oversized_tees",
       name: "Monolith Drop-Shoulder Tee",
       slug: "monolith-drop-shoulder-tee",
-      subtitle: "240 GSM Heavyweight Combed Cotton • Demo Sample",
+      subtitle: "240 GSM Heavyweight Combed Cotton",
       description:
         "Cut with an architectural boxy drape and a thick 1-inch ribbed collar. Printed on demand in India using water-based NeoPigment inks that breathe with the cotton weave.",
       fabricDetails: "100% Super Combed Bio-Washed Cotton, 240 GSM",
@@ -206,8 +206,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Monolith Drop-Shoulder Oversized T-Shirt | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Monolith Drop-Shoulder Oversized T-Shirt | Nowear",
       seoDescription: "240 GSM heavyweight boxy streetwear tee printed on demand in India.",
       createdAt: now,
       updatedAt: now,
@@ -217,7 +217,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_oversized_tees",
       name: "Deccan Concrete Oversized Tee",
       slug: "deccan-concrete-oversized-tee",
-      subtitle: "240 GSM Back Graphic Edition • Demo Sample",
+      subtitle: "240 GSM Back Graphic Edition",
       description:
         "Inspired by brutalist civic architecture across Bengaluru and Chandigarh. Features a clean chest wordmark and high-density tonal back print.",
       fabricDetails: "100% Ring-Spun Combed Cotton, 240 GSM",
@@ -231,8 +231,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Deccan Concrete Oversized Tee | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Deccan Concrete Oversized Tee | Nowear",
       seoDescription: "Architectural back-print oversized t-shirt crafted on demand.",
       createdAt: now,
       updatedAt: now,
@@ -242,7 +242,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_tshirts",
       name: "Atelier Emblem Crewneck Tee",
       slug: "atelier-emblem-crewneck-tee",
-      subtitle: "210 GSM Relaxed Regular Fit • Demo Sample",
+      subtitle: "210 GSM Relaxed Regular Fit",
       description:
         "Our daily uniform tee tailored for structured layering. Features a minimalist terracotta chest emblem and pre-shrunk finish.",
       fabricDetails: "100% Organic Combed Cotton, 210 GSM",
@@ -256,8 +256,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: false,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Atelier Emblem Crewneck T-Shirt | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Atelier Emblem Crewneck T-Shirt | Nowear",
       seoDescription: "Minimalist 210 GSM crewneck t-shirt made to order in India.",
       createdAt: now,
       updatedAt: now,
@@ -267,7 +267,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_hoodies",
       name: "Studio 380 Heavyweight Hoodie",
       slug: "studio-380-heavyweight-hoodie",
-      subtitle: "380 GSM Double-Lined Hood • Demo Sample",
+      subtitle: "380 GSM Double-Lined Hood",
       description:
         "Boxy silhouette with dropped shoulders, kangaroo pocket, and zero-drawcord clean neckline. Brushed interior fleece with crisp tonal chest mark.",
       fabricDetails: "80% Combed Cotton / 20% Recycled Poly Fleece, 380 GSM",
@@ -281,8 +281,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Studio 380 Heavyweight Hoodie | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Studio 380 Heavyweight Hoodie | Nowear",
       seoDescription: "380 GSM structured streetwear hoodie printed on demand in India.",
       createdAt: now,
       updatedAt: now,
@@ -292,7 +292,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_totes",
       name: "Form & Grid Canvas Tote",
       slug: "form-grid-canvas-tote",
-      subtitle: "12 oz Heavy Duck Canvas • Demo Sample",
+      subtitle: "12 oz Heavy Duck Canvas",
       description:
         "Built to carry a 16-inch laptop, sketchbook, and daily essentials. Reinforced cross-stitched handles with high-contrast archival print.",
       fabricDetails: "100% Unbleached Natural Cotton Duck Canvas, 340 GSM",
@@ -306,8 +306,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Form & Grid Heavy Canvas Tote Bag | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Form & Grid Heavy Canvas Tote Bag | Nowear",
       seoDescription: "Heavyweight 12 oz canvas tote bag with minimalist print.",
       createdAt: now,
       updatedAt: now,
@@ -317,7 +317,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_caps",
       name: "Archive 6-Panel Washed Cap",
       slug: "archive-6-panel-washed-cap",
-      subtitle: "Enzyme-Washed Cotton Twill • Demo Sample",
+      subtitle: "Enzyme-Washed Cotton Twill",
       description:
         "Unstructured low-profile crown with antique brass strap buckle and crisp high-density geometric embroidery.",
       fabricDetails: "100% Brushed Cotton Twill",
@@ -331,8 +331,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Archive 6-Panel Washed Cap | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Archive 6-Panel Washed Cap | Nowear",
       seoDescription: "Washed 6-panel streetwear dad cap crafted to order.",
       createdAt: now,
       updatedAt: now,
@@ -342,7 +342,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_mugs",
       name: "Drafting Line Ceramic Mug",
       slug: "drafting-line-ceramic-mug",
-      subtitle: "330 ml Matte Stoneware Finish • Demo Sample",
+      subtitle: "330 ml Matte Stoneware Finish",
       description:
         "Minimalist studio coffee vessel featuring wrap-around architectural elevation linework. Dishwasher and microwave safe sublimation glaze.",
       fabricDetails: "Grade-A Lead-Free Ceramic, 330 ml",
@@ -356,8 +356,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: false,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Drafting Line Ceramic Mug | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Drafting Line Ceramic Mug | Nowear",
       seoDescription: "Minimalist architectural print ceramic mug made to order.",
       createdAt: now,
       updatedAt: now,
@@ -367,7 +367,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_posters",
       name: "Chandigarh Grid Archival Poster",
       slug: "chandigarh-grid-archival-poster",
-      subtitle: "A3 (297 x 420 mm) 250 GSM Matte • Demo Sample",
+      subtitle: "A3 (297 x 420 mm) 250 GSM Matte",
       description:
         "Museum-grade matte giclee poster celebrating Indian modernist proportions. Ships rolled in a crush-proof kraft tube (unframed).",
       fabricDetails: "250 GSM Acid-Free Archival Matte Paper",
@@ -381,8 +381,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Chandigarh Grid Archival Poster | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Chandigarh Grid Archival Poster | Nowear",
       seoDescription: "250 GSM matte architectural art print shipped pan-India.",
       createdAt: now,
       updatedAt: now,
@@ -392,7 +392,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_phone_cases",
       name: "Terracotta Geometry Phone Case",
       slug: "terracotta-geometry-phone-case",
-      subtitle: "Matte Impact-Shield Shell • Demo Sample",
+      subtitle: "Matte Impact-Shield Shell",
       description:
         "Dual-layer scratch-resistant matte polycarbonate shell with raised camera ring and UV-cured architectural print.",
       fabricDetails: "Polycarbonate Outer Shell + Shock-Absorbing TPU Bumper",
@@ -406,8 +406,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: false,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Terracotta Geometry Matte Phone Case | KORA STUDIO",
+      isDemoData: false,
+      seoTitle: "Terracotta Geometry Matte Phone Case | Nowear",
       seoDescription: "Impact-resistant matte streetwear phone case made to order.",
       createdAt: now,
       updatedAt: now,
@@ -417,7 +417,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_outerwear",
       name: "Studio Double-Breasted Blazer",
       slug: "studio-double-breasted-blazer",
-      subtitle: "Structured Cropped Western Tailoring • Demo Sample",
+      subtitle: "Structured Cropped Western Tailoring",
       description:
         "Modern double-breasted cropped jacket with clean peak lapels, internal welt pockets, and architectural charcoal finish suited for both tailored trousers and relaxed denim.",
       fabricDetails: "Heavyweight Textured Wool-Blend Suiting with Satin Twill Lining",
@@ -431,7 +431,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Studio Double-Breasted Blazer | Nowear",
       seoDescription: "Modern cropped double-breasted blazer with architectural tailoring.",
       createdAt: now,
@@ -442,7 +442,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_western_wear",
       name: "Deccan Slate Western Overshirt",
       slug: "deccan-slate-western-overshirt",
-      subtitle: "Relaxed Cotton Twill Shacket • Demo Sample",
+      subtitle: "Relaxed Cotton Twill Shacket",
       description:
         "Contemporary Western utility overshirt in matte dark slate twill with tonal snap hardware, dual chest flap pockets, and boxy hem.",
       fabricDetails: "100% Compact Heavy Cotton Twill, 310 GSM",
@@ -456,7 +456,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Deccan Slate Western Overshirt | Nowear",
       seoDescription: "Heavyweight cotton twill Western overshirt with concealed snaps.",
       createdAt: now,
@@ -467,7 +467,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_western_wear",
       name: "Atelier Relaxed Camp Linen Set",
       slug: "atelier-relaxed-camp-linen-set",
-      subtitle: "Camp-Collar Shirt & Pleated Trouser Co-Ord • Demo Sample",
+      subtitle: "Camp-Collar Shirt & Pleated Trouser Co-Ord",
       description:
         "Breezy two-piece contemporary Western silhouette pairing a relaxed camp-collar linen-cotton shirt with fluid double-pleated wide trousers.",
       fabricDetails: "55% European Flax Linen / 45% Breathable Combed Cotton",
@@ -481,7 +481,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Atelier Relaxed Camp Linen Set | Nowear",
       seoDescription: "Modern Western camp-collar linen shirt and pleated wide trouser co-ord.",
       createdAt: now,
@@ -492,7 +492,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_western_wear",
       name: "Double-Pleated Wide-Leg Trouser",
       slug: "double-pleated-wide-leg-trouser",
-      subtitle: "Modern Relaxed Tailoring • Demo Sample",
+      subtitle: "Modern Relaxed Tailoring",
       description:
         "High-waisted contemporary Western trouser featuring crisp front pleats, extended waistband tab, and full-length fluid drape across footwear.",
       fabricDetails: "65% Tencel-Polyester Suiting / 35% Fine Merino-Feel Viscose",
@@ -506,7 +506,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Double-Pleated Wide-Leg Trouser | Nowear",
       seoDescription: "Relaxed modern pleated wide-leg trousers in sand and espresso.",
       createdAt: now,
@@ -517,7 +517,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_outerwear",
       name: "Solis 420 Architecture Sweatshirt",
       slug: "solis-420-architecture-sweatshirt",
-      subtitle: "420 GSM Heavyweight French Terry • Demo Sample",
+      subtitle: "420 GSM Heavyweight French Terry",
       description:
         "Modern sculpted drop-shoulder crewneck sweatshirt finished with crisp tonal shoulder seams and thick ribbed cuffs for elevated everyday layering.",
       fabricDetails: "100% Super Combed French Terry Cotton, 420 GSM",
@@ -531,7 +531,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Solis 420 Architecture Sweatshirt | Nowear",
       seoDescription: "420 GSM brushed French terry crewneck sweatshirt.",
       createdAt: now,
@@ -542,7 +542,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_modern_bags",
       name: "Architectural Pebbled Weekender Bag",
       slug: "architectural-pebbled-weekender-bag",
-      subtitle: "Structured Geometric Carryall • Demo Sample",
+      subtitle: "Structured Geometric Carryall",
       description:
         "Contemporary wide-gusset weekender crafted in grained matte calfskin-textured vegan leather with reinforced rolled top handles, metallic zipper closure, and 16-inch laptop compartment.",
       fabricDetails: "Pebbled Matte Microfiber Leather Exterior, Cotton Herringbone Lining",
@@ -556,7 +556,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Architectural Pebbled Weekender Bag | Nowear",
       seoDescription: "Modern geometric weekender bag in matte obsidian grained finish.",
       createdAt: now,
@@ -567,7 +567,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_modern_bags",
       name: "Bordello Structured Crossbody Bag",
       slug: "bordello-structured-crossbody-bag",
-      subtitle: "Royal Burgundy Architectural Flap • Demo Sample",
+      subtitle: "Royal Burgundy Architectural Flap",
       description:
         "Sculpted modern saddle crossbody featuring structured gussets, antique brushed brass clasp, and adjustable leather crossbody strap.",
       fabricDetails: "Grained Calfskin-Finish Microfiber Leather & Brushed Brass Hardware",
@@ -581,18 +581,18 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Bordello Structured Crossbody Bag | Nowear",
       seoDescription: "Royal burgundy structured architectural crossbody bag.",
       createdAt: now,
       updatedAt: now,
     },
     {
-      id: "prod_kora_court_sneaker",
+      id: "prod_nowear_court_sneaker",
       categoryId: "cat_footwear",
-      name: "Kora Sculpted Court Sneaker",
-      slug: "kora-sculpted-court-sneaker",
-      subtitle: "Minimalist Low-Top Monochrome • Demo Sample",
+      name: "Nowear Sculpted Court Sneaker",
+      slug: "nowear-sculpted-court-sneaker",
+      subtitle: "Minimalist Low-Top Monochrome",
       description:
         "Modern architectural low-top court sneaker featuring supple tonal panels, concealed lace channel, and dual-density cushioned cupsole.",
       fabricDetails: "Full-Grain Matte Leather-Finish Upper & Vulc Rubber Cupsole",
@@ -606,8 +606,8 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: true,
       isActive: true,
-      isDemoData: true,
-      seoTitle: "Kora Sculpted Court Sneaker | Nowear",
+      isDemoData: false,
+      seoTitle: "Nowear Sculpted Court Sneaker | Nowear",
       seoDescription: "Modern minimalist monochrome court sneakers.",
       createdAt: now,
       updatedAt: now,
@@ -617,7 +617,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       categoryId: "cat_footwear",
       name: "Vanguard Lug-Sole Chelsea Boot",
       slug: "vanguard-lug-sole-chelsea-boot",
-      subtitle: "Architectural Square-Toe Silhouette • Demo Sample",
+      subtitle: "Architectural Square-Toe Silhouette",
       description:
         "Streamlined pull-on Chelsea boot combining a clean squared vamp, recessed elastic gussets, and lightweight elevated commando lug sole.",
       fabricDetails: "Smooth Burnished Leather-Finish Upper & High-Traction EVA Lug Sole",
@@ -631,7 +631,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       isNewArrival: true,
       isBestseller: false,
       isActive: true,
-      isDemoData: true,
+      isDemoData: false,
       seoTitle: "Vanguard Lug-Sole Chelsea Boot | Nowear",
       seoDescription: "Architectural lug-sole leather Chelsea boots.",
       createdAt: now,
@@ -671,7 +671,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
       for (const size of sizes) {
         const cleanSlug = product.slug.replace(/-/g, "").slice(0, 8).toUpperCase();
         const cleanSize = size.replace(/[^A-Z0-9]/gi, "").toUpperCase();
-        const sku = `KR-${cleanSlug}-${color.code}-${cleanSize}`;
+        const sku = `NW-${cleanSlug}-${color.code}-${cleanSize}`;
         const variantId = `var_${sku}`;
 
         variants.push({
@@ -881,9 +881,9 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
 
   const coupons: CouponRecord[] = [
     {
-      id: "coup_kora10",
-      code: "KORA10",
-      description: "10% off first studio order (Demo Coupon)",
+      id: "coup_nowear10",
+      code: "NOWEAR10",
+      description: "10% off first Nowear order",
       discountType: "PERCENTAGE",
       discountValue: 10,
       minOrderPaise: 99900,
@@ -899,7 +899,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
     {
       id: "coup_flat200",
       code: "STUDIO200",
-      description: "Flat ₹200 off orders above ₹2,000 (Demo Coupon)",
+      description: "Flat ₹200 off orders above ₹2,000",
       discountType: "FLAT_PAISE",
       discountValue: 20000,
       minOrderPaise: 200000,
@@ -914,85 +914,7 @@ export function buildSeedSnapshot(bcryptRounds = 8): SeedSnapshot {
     },
   ];
 
-  // Explicitly labeled as demo data to strictly honor design rule:
-  // "Avoid fake customer reviews... Use realistic sample data and label it as demo content."
-  const reviews: ReviewRecord[] = [
-    {
-      id: "rev_demo_1",
-      productId: "prod_monolith_oversized",
-      userId: "user_cust_1",
-      authorName: "Riya K. (Demo Sample)",
-      city: "Bengaluru",
-      rating: 5,
-      title: "Structured 240 GSM drape holds its shape",
-      comment:
-        "Sample demo review: Heavyweight collar sits cleanly without sagging and the water-based print feels seamless after washing.",
-      isVerified: true,
-      isDemoData: true,
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: "rev_demo_2",
-      productId: "prod_brutalist_hoodie",
-      userId: null,
-      authorName: "Kabir S. (Demo Sample)",
-      city: "Mumbai",
-      rating: 5,
-      title: "Clean boxy fit with substantial fleece",
-      comment:
-        "Sample demo review: Double-lined hood and tonal mark feel on par with international D2C labels.",
-      isVerified: true,
-      isDemoData: true,
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: "rev_demo_3",
-      productId: "prod_bauhaus_tote",
-      userId: null,
-      authorName: "Ananya R. (Demo Sample)",
-      city: "New Delhi",
-      rating: 5,
-      title: "Carries a 16-inch laptop effortlessly",
-      comment:
-        "Sample demo review: Thick unbleached duck canvas with crisp graphic detail and sturdy stitching.",
-      isVerified: true,
-      isDemoData: true,
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: "rev_demo_4",
-      productId: "prod_western_blazer",
-      userId: null,
-      authorName: "Devika M. (Demo Sample)",
-      city: "Mumbai",
-      rating: 5,
-      title: "Razor-clean cropped proportion",
-      comment:
-        "Sample demo review: Pairs effortlessly over relaxed ivory trousers without feeling stiff.",
-      isVerified: true,
-      isDemoData: true,
-      createdAt: now,
-      updatedAt: now,
-    },
-    {
-      id: "rev_demo_5",
-      productId: "prod_kora_court_sneaker",
-      userId: null,
-      authorName: "Siddharth N. (Demo Sample)",
-      city: "Bengaluru",
-      rating: 5,
-      title: "True-to-size UK fit with minimal profile",
-      comment:
-        "Sample demo review: Clean bone finish complements wide-leg trousers and oversized tees.",
-      isVerified: true,
-      isDemoData: true,
-      createdAt: now,
-      updatedAt: now,
-    },
-  ];
+  const reviews: ReviewRecord[] = [];
 
   return {
     users,
