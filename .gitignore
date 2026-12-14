@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript outputs
+dist/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & local secrets (preserve *.example templates)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

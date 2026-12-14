@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #f7f4ee;
+  --bg-burgundy: #541c27;
+  --bg-champagne: #d5c4a5;
+  --bg-dark: #111111;
+  --charcoal-soft: #242424;
+  --ink-black: #111111;
+  --ink-taupe: #a69a89;
+  --pure-white: #ffffff;
+  --border-hairline: #dfd6c7;
+}
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: var(--bg-ivory);
+    color: var(--ink-black);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-ivory);
+    color: var(--ink-black);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-cormorant), Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-campaign {
+    font-family: var(--font-playfair), var(--font-cormorant), Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-sans-ui {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  }
+
+  ::selection {
+    background-color: var(--bg-champagne);
+    color: var(--ink-black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink-taupe);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
